@@ -1,6 +1,6 @@
-# wiig-extract: LLM-backed extraction (schema-driven NER, coreference, entity
-# resolution, summarization), shared on wiig-net. Holds no model: every call
-# goes to ollama_high. No GPU.
+# wiig-extract: LLM-backed extraction for knowledge graphs (schema-driven NER,
+# coreference, entity resolution), shared on wiig-net. Holds no model: every
+# call goes to ollama_high. No GPU.
 #
 # Consumers reach it as http://wiig-extract:8000 from wiig-net.
 # No published port by default: a 127.0.0.1 port is reachable from any shell on
@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
     environment:
       OLLAMA_HOST: http://ollama_high:11434
-      # Summarizer and coref.
+      # Coref.
       OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:31b}
       OLLAMA_TIMEOUT: "${OLLAMA_TIMEOUT:-120}"
       OLLAMA_THINK: "${OLLAMA_THINK:-false}"

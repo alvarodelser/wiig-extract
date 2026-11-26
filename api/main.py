@@ -1,7 +1,7 @@
 # wiig-extract/api/main.py
-"""LLM-backed text extraction: schema-driven NER, coreference, entity
-resolution and summarization. Every model call goes to Ollama (ollama_high on
-wiig-net); this service holds no model and needs no GPU."""
+"""LLM-backed extraction for knowledge graphs: schema-driven NER,
+coreference and entity resolution. Every model call goes to Ollama (ollama_high
+on wiig-net); this service holds no model and needs no GPU."""
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -16,7 +16,7 @@ logging.basicConfig(
 )
 log = logging.getLogger("wiig_extract")
 
-CAPABILITIES = {"ner", "coref", "resolve", "summarize"}
+CAPABILITIES = {"ner", "coref", "resolve"}
 
 
 @asynccontextmanager
@@ -47,8 +47,8 @@ def readyz(response: Response) -> dict:
 
 
 def _register_routers() -> None:
-    from api.routers import coref, ner, resolve, summarize
-    for router in (summarize.router, ner.router, resolve.router, coref.router):
+    from api.routers import coref, ner, resolve
+    for router in (ner.router, resolve.router, coref.router):
         app.include_router(router)
 
 

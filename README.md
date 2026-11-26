@@ -1,8 +1,11 @@
 # wiig-extract
 
-LLM-backed extraction over text, taken from
-nlp_service (its `ner`, `coref`, `resolver`
-and `summarizer` modules). FastAPI on port 8000.
+LLM-backed extraction for knowledge graphs: entities and relations,
+coreference, and entity resolution. Taken from nlp_service (its `ner`, `coref`
+and `resolver` modules). FastAPI on port 8000.
+
+Summarization, which used to sit next to these modules, is its own service,
+`wiig-summarize`: it writes text, while this one extracts structure.
 
 **It holds no model and needs no GPU.** Every model call goes to Ollama
 (`ollama_high`, over wiig-net). What the service adds is the prompts, the JSON
@@ -19,17 +22,12 @@ schemas the answers must follow, and the validation and retries around them.
 | `POST /coref` | Rewrites `text` with third-person pronouns replaced by their antecedent |
 | `POST /coref/links` | Links each mention to the entity it refers to |
 | `POST /resolve` | Groups `entities` that are the same real entity into canonical clusters, and remaps `relations` onto them |
-| `POST /summarize` | Fills one of the named `profile`s (`article`, `entity_desc`, `relation_desc`, `requirement_desc`, `criterion_desc`, `criterion_formula`, `aggregate`) from `fields` |
 | `GET /healthz`, `GET /readyz` | Liveness, readiness |
 
-The prompts are in Spanish and keep the text's own language. The summarizer's
-profiles are tied to specific projects (news articles; procurement
-requirements and award criteria). A new profile is a prompt file plus an entry
-in `nlp/summarizer/profiles.py`.
+The prompts are in Spanish and keep the text's own language.
 
-Models are set in `.env` (`OLLAMA_MODEL` for summarize and coref,
-`EXTRACTION_MODEL` for NER, `RESOLVE_MODEL` for resolve). They must be pulled
-into `ollama_high`.
+Models are set in `.env` (`OLLAMA_MODEL` for coref, `EXTRACTION_MODEL` for NER,
+`RESOLVE_MODEL` for resolve). They must be pulled into `ollama_high`.
 
 ## Deploying
 

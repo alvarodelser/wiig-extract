@@ -1,22 +1,9 @@
-# wiig-extract/api/models.py (from nlp_service/api/models.py: the summarize,
-# NER and resolve contracts; coref keeps its models in its router)
+# wiig-extract/api/models.py (from nlp_service/api/models.py: the NER and
+# resolve contracts; coref keeps its models in its router)
 from pydantic import BaseModel, Field
 
 from nlp.ner.schema_types import ExtractionSchema
 from nlp.resolver.types import EntityIn, RelationIn
-
-# --- Summarize ---
-
-class SummarizeRequest(BaseModel):
-    request_id: str | None = None
-    profile:    str                 # see nlp/summarizer/profiles.py
-    fields:     dict                # profile-specific; validated by the profile/prompt
-
-
-class SummarizeResponse(BaseModel):
-    request_id: str | None = None
-    result:     dict                # e.g. {"headline","summary"} or {"description"}
-
 
 # --- NER ---
 

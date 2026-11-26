@@ -8,10 +8,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# NLTK tokenizers and stopwords for sumy (the extractive pre-pass of the
-# summarizer; nltk>=3.9 reads punkt_tab).
-RUN python -c "import nltk; [nltk.download(p, quiet=True) for p in ('punkt', 'punkt_tab', 'stopwords')]"
-
 COPY api ./api
 COPY nlp ./nlp
 

@@ -1,8 +1,6 @@
-# From nlp_service, only what the NER, coref, resolver and summarizer code
-# imports. No torch: every model call goes to Ollama.
+# From nlp_service, only what the NER, coref and resolver code imports.
+# No torch: every model call goes to Ollama.
 fastapi==0.115.0
 uvicorn[standard]==0.32.0
 httpx==0.27.2
 pydantic==2.9.2
-sumy==0.11.0
-nltk==3.9.1
