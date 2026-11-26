@@ -33,7 +33,7 @@ Models are set in `.env` (`OLLAMA_MODEL` for coref, `EXTRACTION_MODEL` for NER,
 
 Part of the shared AI services on `wiig-net`. The network, the naming rules
 and the server runbook are in
-[wiig-common-services](https://github.com/oeg-metacognition/wiig-common-services).
+[wiig-ops](https://github.com/oeg-metacognition/wiig-ops).
 
 ```sh
 cp .env.example .env    # adjust
