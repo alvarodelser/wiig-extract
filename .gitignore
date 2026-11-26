@@ -1,0 +1,5 @@
+.env
+__pycache__/
+*.pyc
+nlp/geotagger/data/*.tsv
+.pytest_cache/

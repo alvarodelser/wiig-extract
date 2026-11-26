@@ -1,0 +1,44 @@
+# wiig-extract: LLM-backed extraction (schema-driven NER, coreference, entity
+# resolution, summarization), shared on wiig-net. Holds no model: every call
+# goes to ollama_high. No GPU.
+#
+# Consumers reach it as http://wiig-extract:8000 from wiig-net.
+# No published port by default: a 127.0.0.1 port is reachable from any shell on
+# the host, students' Jupyter terminals included (incident T13). To publish one
+# for debugging, add the override:
+#   docker compose -f docker-compose.yml -f docker-compose.debug.yml up -d
+# Fixed project name: Compose would otherwise take it from the folder, and
+# every container label and named volume derives from it.
+name: wiig-extract
+
+services:
+  wiig-extract:
+    build: .
+    image: wiig/extract:1.0
+    container_name: wiig-extract
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: http://ollama_high:11434
+      # Summarizer and coref.
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:31b}
+      OLLAMA_TIMEOUT: "${OLLAMA_TIMEOUT:-120}"
+      OLLAMA_THINK: "${OLLAMA_THINK:-false}"
+      # NER.
+      EXTRACTION_MODEL: ${EXTRACTION_MODEL:-gemma4:31b}
+      EXTRACTION_TIMEOUT: "${EXTRACTION_TIMEOUT:-180}"
+      EXTRACTION_NUM_CTX: "${EXTRACTION_NUM_CTX:-8192}"
+      # Resolver.
+      RESOLVE_MODEL: ${RESOLVE_MODEL:-gemma4:31b}
+      RESOLVE_TIMEOUT: "${RESOLVE_TIMEOUT:-180}"
+      NLP_LOG_LEVEL: INFO
+    mem_limit: ${EXTRACT_MEM_LIMIT:-2g}
+    labels:
+      org.wiig.role: shared-ai
+      org.wiig.owner: ${WIIG_OWNER:-alvarodelser}
+    networks:
+      default: {}
+      wiig-net: {}
+
+networks:
+  wiig-net:
+    external: true
